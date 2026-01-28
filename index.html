@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title> Web Layout </title>
+
+<style>
+
+.container {
+    display: flex;
+    width: 100%;
+}
+
+article {
+    padding: 70px;
+    width: 70%;
+    background-color: khaki;
+    min-height: 100px;
+    text-align:center;
+}
+
+.sidebar {
+    width: 30%;
+    background: lightblue;
+    padding: 50px;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: black;
+    text-align:center;
+}
+
+.sidebar ul li a:hover {
+    background: blue;
+}
+
+ul.nav {
+    display: flex;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: blue;
+}
+
+ul.nav li a {
+    display: block;
+    color: pink;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+ul.nav li a:hover {
+    background-color: khaki;
+    color: pink;
+}
+
+header {
+    background-color: khaki;
+    padding: 5px;
+    text-align: center;
+    font-size: 35px;
+    color: black;
+}
+
+footer {
+    background-color: blue;
+    padding: 5px;
+    text-align: center;
+    color: gray;
+}
+
+section::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h2> SDIHS </h2>
+    <h3 style="font-size: 18px;"> Santo Domingo Integrated High School</h3>
+</header>
+
+<ul class="nav">
+<li><a href="http://127.0.0.1:18678/main/0/storage/emulated/0/activity%202%20doc1.html">Home</a></li> 
+<li><a href="http://127.0.0.1:17195/main/0/storage/emulated/0/1st%20quarter%20period%20portfolio.html">First Quarter</a></li> 
+<li><a href="http://127.0.0.1:17195/main/0/storage/emulated/0/2nd%20quarter%20Porfolio.html">Second Quarter</a></li>
+<li><a href="https://www.facebook.com/share/1CFe5LT7cL/" target="_blank">About</a></li>
+</ul>
+
+<section>
+
+<div class="container">
+
+    <nav class="sidebar">
+        <ul>
+            <li><a href="#" onclick="loadContent('home')">School Profile</a></li>
+            <li><a href="#" onclick="loadContent('shs')">SHS</a></li>
+            <li><a href="#" onclick="loadContent('jhs')">JHS</a></li>
+        </ul>
+    </nav>
+
+    <article id="content">
+        <h1> WELCOME </h1>
+        <p>
+            Akira Hudson Jeff S. Afable, Grade 10 Pulag, ICT AKO SMART AKO!
+        </p>
+    </article>
+
+</div>
+
+</section>
+
+<footer>
+    <p> PULAG, YEAR ©2025-2026</p>
+</footer>
+
+<script>
+
+function loadContent(section) {
+
+    const content = document.getElementById('content');
+
+    if (section === 'home') {
+        content.innerHTML = `
+            <h2> School Profile </h2>
+            <h3> Mission </h3>
+            <p>
+-To protect and promote the right of every Filipino to quality, equitabilityculture-based, and complete basic education where: Students learn in a child-friendly, gender-sensitive, safe and motivating environment Teachers facilitate learning and contstantly.
+            </p>
+
+            <h3>Vision</h3>
+            <p>
+-We dream of Fililinos who passionately love their country and whose values and competencies enable them to realize their full po As a learner-centered public institusion. the Department of Education continously improves itself to better serve its stakeholders.
+            </p>
+
+            <h3>Core Values</h3>
+            <p>
+Maka-diyos<br>
+Maka-tao<br>
+Maka-likasan<br>
+Maka-bansa
+            </p>
+        `;
+    }
+
+    else if (section === 'shs') {
+        content.innerHTML = `
+            <h2> SHS </h2>
+            <p> ... contents for senior high school students ... </p>
+        `;
+    }
+
+    else if (section === 'jhs') {
+        content.innerHTML = `
+            <h2> JHS </h2>
+            <p>
+<a href="#">Akira Afable</a><br><br>
+<a href="#">Princess Casalme</a><br><br>
+<a href="#">James Ryan Cervantes</a><br></br>
+<a href="#">Cyrill Bukas</a><br><br>
+<a href="#">J-Rose Alimpuyo</a><br><br>
+<a href="#">Bernz Navarro</a><br><br>
+<a href="#">Dianne Enriquez</a><br><br>
+<a href="#">Jeahzell Sore</a>
+            </p>
+        `;
+    }
+}
+
+</script>
+
+</body>
+</html>
